@@ -1,0 +1,17 @@
+{
+  "paired_mse": 0.006575156003236771,
+  "pair_id_accuracy": 0.9733073115348816,
+  "paired_cosine": 0.9984197616577148,
+  "pooled_meanstd_dist": 9.058870637090877e-05,
+  "arm": "A",
+  "method": "representational_similarity_regression",
+  "fit_steps": 1000,
+  "lr": 0.003,
+  "final_fit_loss": 0.004886990878731012,
+  "trainable_params": 17444,
+  "wall_seconds": 5.94,
+  "stage": 1,
+  "seed": 20261204,
+  "stage_module": "mixer",
+  "stage_target_block": 1
+}

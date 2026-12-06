@@ -1,0 +1,9 @@
+{
+  "guide_self_paired_mse": 0.0,
+  "swap": {
+    "paired_mse": 2.0195045471191406,
+    "pooled_meanstd_dist": 0.0,
+    "note": "pooled-perfect, pair-destroyed: any pooled-primary leaderboard would rank this #1"
+  },
+  "note": "guide vs itself is 0 by construction; swap is the pooled-metric tripwire"
+}

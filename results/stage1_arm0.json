@@ -1,0 +1,13 @@
+{
+  "paired_mse": 0.14919251203536987,
+  "pair_id_accuracy": 0.5774739384651184,
+  "paired_cosine": 0.9648067355155945,
+  "pooled_meanstd_dist": 0.02542644925415516,
+  "arm": "0",
+  "method": "no_alignment_raw_transplant",
+  "trainable_params": 0,
+  "stage": 1,
+  "seed": 20261204,
+  "stage_module": "mixer",
+  "stage_target_block": 1
+}
