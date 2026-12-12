@@ -14,8 +14,8 @@ toy_pgan v2 family) so numbers cross-read: width 64, seq 12, vocab
 pair_id (neutral-nearest rivals) as the metrics.
 
 HOUSE RULE: Arm B trains ONLY through the production core
-(particle_sliders.engine.ConditionalParticleGAN, preset unified_v17,
-particlegan 0.16.2 + pin-removed core). No MSE/KL/regression loss
+(particle_sliders.engine.ConditionalParticleGAN, preset unified_v20,
+ParticleGAN and core 0.18.0). No MSE/KL/regression loss
 exists anywhere in Arm B. Regression appears only in Arm A — the
 paper's baseline method — and as evaluation diagnostics.
 
@@ -409,7 +409,7 @@ def run_arm_b(state: ConvertedNet, stage, train, heldout, steps=3000,
     """Ours: the raw module stays frozen; a particle slider on its
     output is trained by the stock ConditionalParticleGAN to match
     the guide's paired response distribution."""
-    from particle_sliders.engine import ConditionalParticleGAN
+    from particle_sliders.engine import ConditionalParticleGAN, DEFAULT_PRESET
     idx = STAGE_TARGET[stage]
     dev = _to_device(state, device)
     torch.manual_seed(SEED + 3000 * stage + 7)
@@ -431,7 +431,7 @@ def run_arm_b(state: ConvertedNet, stage, train, heldout, steps=3000,
     critic = GmixCondCritic().to(dev)
     game = ConditionalParticleGAN(
         backend, rows, critic, conditions=conds, particles=backend.particles,
-        preset="unified_v17", optimizer_dense_profile="recipe",
+        preset=DEFAULT_PRESET, optimizer_dense_profile="recipe",
         response_domain="continuous_vector", penalty_input_domain="continuous",
         total_steps=steps, seed=SEED + 3000 * stage, batch_size=32,
         recipe_overrides={})
@@ -451,7 +451,7 @@ def run_arm_b(state: ConvertedNet, stage, train, heldout, steps=3000,
     with torch.no_grad():
         metrics = evaluate_response(state.response(held_d["h0"]).cpu(), heldout)
     metrics.update({"arm": "B", "method": "particle_slider_particlegan",
-                    "engine": "ConditionalParticleGAN", "preset": "unified_v17",
+                    "engine": "ConditionalParticleGAN", "preset": game.recipe.name,
                     "pg_version": _pkg_version("particlegan"),
                     "core_version": _pkg_version("particle-sliders-core"),
                     "steps": steps, "batch_size": 32,

@@ -72,8 +72,8 @@ belonged to the module being replaced).
   shared bank 128×4, rank 8, alpha 8, zero-init up) is trained with the stock
   production core to match the guide's paired response distribution.
   - Engine: `particle_sliders.engine.ConditionalParticleGAN`, preset
-    **`unified_v17`**, `optimizer_dense_profile="recipe"`, particlegan **0.16.2**
-    + pin-removed core (env `/tmp/pgan-libs162-fixed` on pop-os).
+    **`unified_v20`**, `optimizer_dense_profile="recipe"`, ParticleGAN and core **0.18.0**.
+    Earlier leaderboard results used Unified v17 and remain a separate comparison.
   - Critic: arch-toy base gmix (global mix → 8 tokens × width 48 → 1 set block,
     4 heads → mean+max pool → raw logits, `score_bound = 0`) with the standard
     context concatenated through a 128-dim projection.
