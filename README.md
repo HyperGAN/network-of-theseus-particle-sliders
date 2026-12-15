@@ -39,7 +39,7 @@ and in evaluation diagnostics.
 
 ## How to run
 
-Install the pinned Core and ParticleGAN 0.18.0 in a fresh Python 3.11+
+Install the pinned Core and ParticleGAN 0.18.1 in a fresh Python 3.11+
 environment. Choose an available GPU or use `--device cpu` for a smoke test.
 Use a new output directory to keep the v17 leaderboard and receipts intact.
 
