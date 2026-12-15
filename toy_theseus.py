@@ -15,7 +15,7 @@ pair_id (neutral-nearest rivals) as the metrics.
 
 HOUSE RULE: Arm B trains ONLY through the production core
 (particle_sliders.engine.ConditionalParticleGAN, preset unified_v20,
-ParticleGAN and core 0.18.0). No MSE/KL/regression loss
+ParticleGAN and core 0.18.1). No MSE/KL/regression loss
 exists anywhere in Arm B. Regression appears only in Arm A — the
 paper's baseline method — and as evaluation diagnostics.
 
